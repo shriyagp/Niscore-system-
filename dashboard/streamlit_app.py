@@ -215,6 +215,24 @@ with tab_predict:
             logged_in=1, root_shell=1, su_attempted=1, num_root=3, num_file_creations=2,
             num_shells=1, count=1, srv_count=1,
         ),
+        "🌓 Ambiguous — low suspicion": dict(
+            protocol_type="tcp", service="domain", flag="REJ", src_bytes=0, dst_bytes=0,
+            logged_in=0, count=6, srv_count=3, rerror_rate=0.48,
+            same_srv_rate=0.5, diff_srv_rate=0.3, dst_host_count=30, dst_host_srv_count=15,
+            dst_host_rerror_rate=0.38,
+        ),
+        "🌗 Ambiguous — borderline": dict(
+            protocol_type="tcp", service="domain", flag="REJ", src_bytes=0, dst_bytes=0,
+            logged_in=0, count=7, srv_count=3, rerror_rate=0.50,
+            same_srv_rate=0.5, diff_srv_rate=0.3, dst_host_count=30, dst_host_srv_count=15,
+            dst_host_rerror_rate=0.40,
+        ),
+        "🌘 Ambiguous — high suspicion": dict(
+            protocol_type="tcp", service="domain", flag="REJ", src_bytes=0, dst_bytes=0,
+            logged_in=0, count=7, srv_count=3, rerror_rate=0.52,
+            same_srv_rate=0.5, diff_srv_rate=0.3, dst_host_count=30, dst_host_srv_count=15,
+            dst_host_rerror_rate=0.42,
+        ),
     }
 
     preset_name = st.selectbox("Load a preset (or start from Custom and edit freely)", list(presets.keys()))
