@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "niscore-nids"
+version = "1.0.0"
+description = "NiScore — Machine-Learning-based Network Intrusion Detection System"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+ignore = [
+    "C408",   # dict(...) calls are used deliberately for readability of config blocks
+    "BLE001", # broad except is intentional in optional-dependency fallback paths (SHAP explainer selection)
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
